@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F1D3A" />
+      <stop offset="100%" stop-color="#1E3A5F" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F2C94C" />
+      <stop offset="100%" stop-color="#ADC8EE" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)" />
+  <circle cx="1050" cy="140" r="220" fill="#ADC8EE" fill-opacity="0.08" />
+  <circle cx="220" cy="600" r="180" fill="#F2C94C" fill-opacity="0.08" />
+
+  <!-- Browser Window Frame -->
+  <rect x="96" y="72" width="1088" height="576" rx="20" fill="#FBF8F2" stroke="#ADC8EE" stroke-opacity="0.35" stroke-width="2" />
+  <rect x="96" y="72" width="1088" height="48" rx="20" fill="#E3E9F2" />
+  <rect x="96" y="100" width="1088" height="20" fill="#E3E9F2" />
+  <circle cx="132" cy="96" r="7" fill="#EF4444" />
+  <circle cx="156" cy="96" r="7" fill="#F2C94C" />
+  <circle cx="180" cy="96" r="7" fill="#22C55E" />
+  <rect x="440" y="84" width="400" height="24" rx="12" fill="#FFFFFF" />
+  <text x="640" y="100" text-anchor="middle" font-family="monospace" font-size="13" fill="#0F1D3A" fill-opacity="0.65">github.com/HannD3v/JoyLish</text>
+
+  <!-- Main Content Inside Mockup -->
+  <rect x="144" y="156" width="136" height="32" rx="16" fill="#ADC8EE" fill-opacity="0.45" />
+  <text x="212" y="177" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#0F1D3A">WEB PROJECT</text>
+
+  <text x="144" y="268" font-family="sans-serif" font-weight="800" font-size="76" fill="#0F1D3A" letter-spacing="-2">JoyLish</text>
+  <rect x="144" y="286" width="190" height="7" rx="3.5" fill="url(#accent)" />
+
+  <text x="144" y="344" font-family="sans-serif" font-size="22" fill="#0F1D3A" fill-opacity="0.78">Interactive English learning experience built for</text>
+  <text x="144" y="376" font-family="sans-serif" font-size="22" fill="#0F1D3A" fill-opacity="0.78">everyday practice and joyful progress.</text>
+
+  <!-- Feature Pills -->
+  <rect x="144" y="424" width="290" height="168" rx="16" fill="#FFFFFF" stroke="#0F1D3A" stroke-opacity="0.12" stroke-width="2" />
+  <circle cx="184" cy="466" r="20" fill="#F2C94C" />
+  <text x="184" y="472" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#0F1D3A">Aa</text>
+  <text x="164" y="518" font-family="sans-serif" font-weight="700" font-size="18" fill="#0F1D3A">Vocabulary &amp; Practice</text>
+  <text x="164" y="546" font-family="sans-serif" font-size="14" fill="#0F1D3A" fill-opacity="0.65">Structured lessons &amp; quick drills</text>
+
+  <rect x="460" y="424" width="290" height="168" rx="16" fill="#FFFFFF" stroke="#0F1D3A" stroke-opacity="0.12" stroke-width="2" />
+  <circle cx="500" cy="466" r="20" fill="#ADC8EE" />
+  <text x="500" y="472" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#0F1D3A">★</text>
+  <text x="480" y="518" font-family="sans-serif" font-weight="700" font-size="18" fill="#0F1D3A">Fun &amp; Interactive UI</text>
+  <text x="480" y="546" font-family="sans-serif" font-size="14" fill="#0F1D3A" fill-opacity="0.65">Clean, responsive web interface</text>
+
+  <rect x="776" y="424" width="360" height="168" rx="16" fill="#0F1D3A" />
+  <text x="808" y="472" font-family="monospace" font-size="13" fill="#F2C94C">MOH. KHANAPI · 2026</text>
+  <text x="808" y="516" font-family="sans-serif" font-weight="700" font-size="22" fill="#FFFFFF">Built with curiosity</text>
+  <text x="808" y="548" font-family="sans-serif" font-size="15" fill="#ADC8EE">Open source on GitHub ↗</text>
+</svg>
