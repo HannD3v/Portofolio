@@ -1,10 +1,11 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Heart, Sparkles, Dribbble, Goal, Shield, Code } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PROFILE_CONFIG } from '../data/profile';
 import { Reveal } from './Reveal';
 import { SplitText } from './SplitText';
+import { CardDeal, type DealCard } from './CardDeal';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 export const AboutSection: React.FC = () => {
@@ -22,11 +23,79 @@ export const AboutSection: React.FC = () => {
   const lineWidth = useTransform(timelineProgress, [0, 1], ['0%', '100%']);
   const lineHeight = useTransform(timelineProgress, [0, 1], ['0%', '100%']);
 
+  const hobbyCards: DealCard[] = useMemo(() => {
+    const icons = [Dribbble, Goal, Shield, Code];
+    return PROFILE_CONFIG.hobbies.map((hobby, i) => {
+      const IconComp = icons[i % icons.length];
+      const num = String(i + 1).padStart(2, '0');
+      return {
+        label: `${hobby.title[language]} — ${hobby.desc[language]}`,
+        content: (
+          <div
+            className="h-full w-full flex flex-col justify-between p-[7%] rounded-[inherit] border-[1.5px]"
+            style={{
+              containerType: 'inline-size',
+              backgroundColor: 'var(--deal-bg, #FFFDF9)',
+              color: 'var(--deal-ink, #0F1D3A)',
+              borderColor:
+                'color-mix(in srgb, var(--deal-ink, #0F1D3A) 14%, transparent)',
+            }}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div
+                className="inline-flex items-center justify-center rounded-xl shrink-0"
+                style={{
+                  width: 'clamp(2.25rem, 11cqw, 3rem)',
+                  height: 'clamp(2.25rem, 11cqw, 3rem)',
+                  backgroundColor:
+                    'color-mix(in srgb, var(--deal-ink, #0F1D3A) 9%, transparent)',
+                  color: 'var(--deal-ink, #0F1D3A)',
+                }}
+              >
+                <IconComp className="w-[48%] h-[48%]" />
+              </div>
+              <span
+                className="font-mono font-semibold tracking-widest uppercase"
+                style={{
+                  fontSize: 'clamp(0.68rem, 2.8cqw, 0.8rem)',
+                  color: 'var(--deal-mute, rgba(15, 29, 58, 0.58))',
+                }}
+              >
+                {num}
+              </span>
+            </div>
+
+            <div className="space-y-1.5">
+              <h4
+                className="font-extrabold tracking-tight leading-tight"
+                style={{
+                  fontSize: 'clamp(1.1rem, 5.6cqw, 1.65rem)',
+                  color: 'var(--deal-ink, #0F1D3A)',
+                }}
+              >
+                {hobby.title[language]}
+              </h4>
+              <p
+                className="leading-snug"
+                style={{
+                  fontSize: 'clamp(0.8rem, 3.4cqw, 0.98rem)',
+                  color: 'var(--deal-mute, rgba(15, 29, 58, 0.72))',
+                }}
+              >
+                {hobby.desc[language]}
+              </p>
+            </div>
+          </div>
+        ),
+      };
+    });
+  }, [language]);
+
   return (
     <section
       id="about"
       ref={sectionRef}
-      className="relative w-full bg-[#F7F2EA] text-[#0F1D3A] py-20 lg:py-28 border-b border-[#0F1D3A]/15 overflow-hidden transition-colors duration-700"
+      className="relative w-full bg-[#F7F2EA] text-[#0F1D3A] pt-20 lg:pt-28 pb-0 border-b border-[#0F1D3A]/15 overflow-x-clip transition-colors duration-700"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Header Grid */}
@@ -116,67 +185,51 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Hairline Divider */}
-        <div className="w-full h-px bg-[#0F1D3A]/15 my-12" />
-
-        {/* ========================================================= */}
-        {/* "There's life beyond the laptop" Section                   */}
-        {/* ========================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <Reveal direction="up" delay={0.1} className="lg:col-span-6">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="p-2 rounded-lg bg-[#F2C94C]/30 text-[#0F1D3A] inline-flex">
-                <Heart className="w-5 h-5 fill-[#F2C94C] text-[#0F1D3A]" />
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F1D3A]">
-                {t.about.lifeBeyondTitle}
-              </h3>
-            </div>
-            <p className="text-base text-[#0F1D3A]/80 leading-relaxed mb-6">
-              {t.about.lifeBeyondParagraph}
-            </p>
-          </Reveal>
-
-          <Reveal direction="up" delay={0.25} className="lg:col-span-6">
-            {/* Rounded yellow/cream card with spring staggered hobby badges */}
-            <div className="bg-[#FFF8E7] rounded-2xl border-2 border-[#F2C94C] p-6 shadow-sm">
-              <div className="font-mono text-xs uppercase tracking-wider text-[#0F1D3A]/60 mb-4 flex items-center justify-between">
-                <span>{t.about.personalSparks}</span>
-                <Sparkles className="w-4 h-4 text-[#F2C94C] fill-[#F2C94C]" />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {PROFILE_CONFIG.hobbies.map((hobby, i) => {
-                  const icons = [Dribbble, Goal, Shield, Code];
-                  const IconComp = icons[i % icons.length];
-                  return (
-                    <motion.div
-                      key={hobby.title.en}
-                      initial={{ scale: 0.85, opacity: 0 }}
-                      whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{
-                        type: 'spring',
-                        stiffness: 350,
-                        damping: 22,
-                        delay: 0.1 + i * 0.08,
-                      }}
-                      className="flex items-start gap-3 p-3 bg-white/80 rounded-xl border border-[#0F1D3A]/10 hover:border-[#0F1D3A]/30 transition-colors"
-                    >
-                      <div className="p-2 rounded-lg bg-[#ADC8EE]/30 text-[#0F1D3A] shrink-0">
-                        <IconComp className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-sm font-bold text-[#0F1D3A]">{hobby.title[language]}</div>
-                        <div className="text-xs text-[#0F1D3A]/70 leading-snug">{hobby.desc[language]}</div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
-        </div>
+        <div className="w-full h-px bg-[#0F1D3A]/15 mt-12 mb-0" />
       </div>
+
+      {/* ========================================================= */}
+      {/* "There's life beyond the laptop" — CardDeal Section       */}
+      {/* ========================================================= */}
+      <CardDeal
+        cards={hobbyCards}
+        columns={2}
+        aspect={0.44}
+        radius={22}
+        length={3.6}
+        tint="#F2C94C"
+        tintInk="#0F1D3A"
+        shade="#0F1D3A"
+        headroom={0.36}
+        footroom={0.08}
+        className="w-full bg-[#F7F2EA]"
+      >
+        <div
+          data-header
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-[88px] md:pt-[118px] pb-2 text-center"
+          style={{
+            transform: 'translateY(calc(var(--pan, 0) * -1px))',
+          }}
+        >
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#0F1D3A]/70 bg-[#FFF8E7] border border-[#F2C94C] px-3 py-1 rounded-full mb-2.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#F2C94C] fill-[#F2C94C]" />
+            <span>{t.about.personalSparks}</span>
+          </div>
+
+          <div className="flex items-center justify-center gap-2.5 mb-2">
+            <span className="p-1.5 sm:p-2 rounded-lg bg-[#F2C94C]/30 text-[#0F1D3A] inline-flex shrink-0">
+              <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-[#F2C94C] text-[#0F1D3A]" />
+            </span>
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0F1D3A]">
+              {t.about.lifeBeyondTitle}
+            </h3>
+          </div>
+
+          <p className="text-sm sm:text-[15px] text-[#0F1D3A]/75 leading-relaxed max-w-3xl mx-auto">
+            {t.about.lifeBeyondParagraph}
+          </p>
+        </div>
+      </CardDeal>
     </section>
   );
 };
